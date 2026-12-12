@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Under the Arches Storage | Container storage in Buxton</title>
   <meta name="description" content="Secure container storage in Buxton, Derbyshire, with CCTV on every container. Call 07777 933702 or email utastorage@outlook.com.">
-  <meta name="theme-color" content="#1b1f1a">
+  <meta name="theme-color" content="#121314">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Under the Arches Storage, Buxton">
@@ -14,6 +14,7 @@
 
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 
   <script type="application/ld+json">
@@ -40,81 +41,85 @@
     <img class="hero__photo" src="images/buxton.jpg"
          srcset="images/buxton-1200.jpg 1200w, images/buxton.jpg 2000w" sizes="100vw"
          alt="View over Buxton from the hills above the town" width="2000" height="1036">
-    <nav class="nav" aria-label="Main">
-      <a class="nav__brand" href="./">
-        <img src="images/logo-light.png" alt="Under the Arches Storage" width="420" height="170">
-      </a>
-      <ul class="nav__links">
-        <li><a href="#security">Security</a></li>
-        <li><a href="#sizes">Sizes &amp; prices</a></li>
-        <li><a href="#find-us">Find us</a></li>
-        <li><a class="button button--small" href="tel:+447777933702">07777 933702</a></li>
-      </ul>
-    </nav>
-    <div class="hero__content">
-      <p class="eyebrow">Container storage · Buxton, Derbyshire</p>
-      <h1>Secure storage, right here in Buxton.</h1>
-      <p class="hero__lede">Private steel containers with CCTV on every one. Call or email to check sizes, prices and what's free.</p>
-      <div class="actions">
-        <a class="button" href="tel:+447777933702">Call 07777 933702</a>
-        <a class="button button--outline" href="mailto:utastorage@outlook.com">Email us</a>
+    <div class="frame hero__frame">
+      <nav class="nav" aria-label="Main">
+        <a class="nav__brand" href="./">
+          <img src="images/logo-light.png" alt="Under the Arches Storage" width="420" height="170">
+        </a>
+        <ul class="nav__links">
+          <li><a href="#security">Security</a></li>
+          <li><a href="#sizes">Sizes &amp; prices</a></li>
+          <li><a href="#find-us">Find us</a></li>
+          <li><a class="nav__phone" href="tel:+447777933702">07777 933702</a></li>
+        </ul>
+      </nav>
+      <div class="hero__content">
+        <p class="label">Container storage · Buxton, Derbyshire</p>
+        <h1>Secure storage, right here in Buxton.</h1>
+        <p class="hero__lede">Private steel containers with CCTV on every one. Call or email to check sizes, prices and what's free.</p>
+        <div class="actions">
+          <a class="button" href="tel:+447777933702">Call 07777 933702</a>
+          <a class="button button--outline" href="mailto:utastorage@outlook.com">Email us</a>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="main">
-    <section id="security" class="section section--alt">
-      <div class="container">
-        <h2>Why store with us</h2>
+  <div class="frame">
+    <main id="main">
+      <section id="security" class="section section--flush">
+        <h2 class="section__title">Why store with us</h2>
         <ul class="features">
-          <li class="card">
+          <li>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8.5 15 4l2.2 5.8-12 4.5z"/><path d="m17.2 9.8 3.3.9-.9 3.2-3.4-.9"/><path d="M8 13.4 9.2 16H5v4"/></svg>
             <h3>CCTV on every container</h3>
             <p>Cameras cover every container on site, so your things are watched over while they're with us.</p>
           </li>
-          <li class="card">
+          <li>
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
             <h3>Access when you need it</h3>
             <p><span class="todo">[Your access hours, e.g. 7am–7pm, 7 days]</span></p>
           </li>
-          <li class="card">
+          <li>
             <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
             <h3>Flexible terms</h3>
             <p><span class="todo">[Minimum term and notice period]</span></p>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section id="sizes" class="section">
-      <div class="container">
-        <div class="section__intro">
+      <section id="sizes" class="section">
+        <div class="section__head">
           <h2>Sizes &amp; prices</h2>
           <p>Not sure what you need? Tell us what you're storing and we'll suggest a size.</p>
         </div>
         <ul class="sizes">
-          <li class="card size">
-            <div class="size__drawing size__drawing--10" aria-hidden="true"></div>
-            <div class="size__head">
-              <h3>10 ft container</h3>
-              <p class="size__price">From <span class="todo">£[—]</span> / month</p>
+          <li class="size">
+            <div class="size__drawing" aria-hidden="true">
+              <div class="size__box size__box--10"><span>10′</span></div>
             </div>
-            <p>Internal size <span class="todo">[e.g. 2.8 × 2.2 × 2.2 m]</span>. Good for <span class="todo">[e.g. a garage clear-out]</span>.</p>
+            <h3 class="visually-hidden">10 ft container</h3>
+            <dl class="specs">
+              <div><dt>Internal</dt><dd><span class="todo">[e.g. 2.8 × 2.2 × 2.2 m]</span></dd></div>
+              <div><dt>Good for</dt><dd><span class="todo">[e.g. a garage clear-out]</span></dd></div>
+              <div><dt>From</dt><dd><span class="todo">£[—]</span> / month</dd></div>
+            </dl>
           </li>
-          <li class="card size">
-            <div class="size__drawing size__drawing--20" aria-hidden="true"></div>
-            <div class="size__head">
-              <h3>20 ft container</h3>
-              <p class="size__price">From <span class="todo">£[—]</span> / month</p>
+          <li class="size">
+            <div class="size__drawing" aria-hidden="true">
+              <div class="size__box size__box--20"><span>20′</span></div>
             </div>
-            <p>Internal size <span class="todo">[e.g. 5.9 × 2.3 × 2.4 m]</span>. Good for <span class="todo">[e.g. a 2–3 bed house move]</span>.</p>
+            <h3 class="visually-hidden">20 ft container</h3>
+            <dl class="specs">
+              <div><dt>Internal</dt><dd><span class="todo">[e.g. 5.9 × 2.3 × 2.4 m]</span></dd></div>
+              <div><dt>Good for</dt><dd><span class="todo">[e.g. a 2–3 bed house move]</span></dd></div>
+              <div><dt>From</dt><dd><span class="todo">£[—]</span> / month</dd></div>
+            </dl>
           </li>
         </ul>
-      </div>
-    </section>
+      </section>
 
-    <section id="how-it-works" class="section section--alt">
-      <div class="container">
+      <section id="how-it-works" class="section">
         <h2>How it works</h2>
         <ol class="steps">
           <li>
@@ -130,11 +135,9 @@
             <p>Bring your things, lock up, and come back when you need them.</p>
           </li>
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <section id="find-us" class="section">
-      <div class="container find-us">
+      <section id="find-us" class="section find-us">
         <div class="find-us__details">
           <h2>Find us</h2>
           <address>
@@ -150,16 +153,14 @@
           <!-- TODO: replace with a map embed or a photo of the yard -->
           Map or photo of the yard
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
 
-  <footer class="footer">
-    <div class="container footer__inner">
+    <footer class="footer">
       <img src="images/logo-light.png" alt="Under the Arches Storage" width="420" height="170">
       <p>© <span id="year">2026</span> Under the Arches Storage · Buxton, Derbyshire</p>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <script>document.getElementById('year').textContent = new Date().getFullYear()</script>
 </body>

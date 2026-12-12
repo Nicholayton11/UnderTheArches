@@ -16,7 +16,9 @@ Then visit http://localhost:8000.
 
 ## Change the look
 
-Colours, fonts and spacing are CSS variables at the top of `styles.css` (`--accent`, `--ground`, `--font-display` and so on). Changing them re-themes the whole page.
+Colours and spacing are CSS variables at the top of `styles.css`. To re-colour the page, change `--accent` (it's brass, `#c9a55c`; steel blue `#8fb0cf` and sage green `#a5b98f` were the other options).
+
+The font is Archivo, stored in `fonts/` so the page doesn't load anything from Google. It's free to use under the SIL Open Font License (`fonts/OFL.txt`).
 
 ## Before going live
 
@@ -45,3 +47,4 @@ Any static host works. On GitHub Pages: Settings → Pages → deploy from the `
 | `images/logo.png`, `images/logo-light.png` | Logo for light and dark backgrounds |
 | `images/arch.png` | The arch mark on its own |
 | `favicon.ico`, `images/apple-touch-icon.png` | Browser and home-screen icons |
+| `fonts/archivo-latin.woff2`, `fonts/OFL.txt` | The Archivo font and its licence |
