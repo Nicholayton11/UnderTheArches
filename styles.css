@@ -212,6 +212,12 @@ h3 { font-size: 34px; line-height: 1; }
 @media (min-width: 760px) {
   .features { grid-template-columns: repeat(2, 1fr); }
 }
+/* Three cards: one column, then three across (never 2 + 1, which would
+   leave a grey gap where the fourth cell would be) */
+.features--three { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .features--three { grid-template-columns: repeat(3, 1fr); }
+}
 .features li {
   display: flex;
   flex-direction: column;
@@ -301,6 +307,18 @@ h3 { font-size: 34px; line-height: 1; }
   .specs div { flex-direction: column; gap: 2px; }
   .specs dt { flex: none; font-size: 14px; }
 }
+
+/* Common questions */
+.faq { border-top: 1px solid var(--rule); }
+.faq__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.faq__item h3 { flex: 1 1 300px; font-size: 28px; line-height: 1.1; }
+.faq__item p { flex: 2 1 400px; color: var(--ink-muted); }
 
 /* Get in touch */
 .contact {
