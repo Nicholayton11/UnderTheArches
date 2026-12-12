@@ -20,18 +20,13 @@ Colours and spacing are CSS variables at the top of `styles.css`. To re-colour t
 
 The font is Archivo, stored in `fonts/` so the page doesn't load anything from Google. It's free to use under the SIL Open Font License (`fonts/OFL.txt`).
 
-## Before going live
+## Editing the content
 
-Anything highlighted in yellow on the page (class `todo` in `index.html`) is a placeholder for a fact still to fill in:
+All the wording is in `index.html`. Prices aren't shown on purpose: they're on request.
 
-- [ ] Access hours
-- [ ] Minimum term and notice period
-- [ ] Container sizes (internal dimensions) and what each suits
-- [ ] Prices
-- [ ] Yard address and postcode (also add `streetAddress` and `postalCode` to the JSON-LD block in `index.html`)
-- [ ] Map embed or a photo of the yard in the "Find us" section
+The container drawings in the Sizes section are inline SVGs drawn to scale, with the measurements as text placed over them. To change a measurement, edit the text in the matching `<p class="dim ...">`; the drawing itself only needs redrawing if a container's proportions change.
 
-When they are all filled in, delete the `.todo` and `.todo-box` rules from `styles.css`.
+If you want the yard's address on the page later, also add `streetAddress` and `postalCode` to the JSON-LD block at the top of `index.html`, which is what Google reads for local listings. Opening hours are already in it (`openingHours`); keep them in step with the Access card.
 
 ## Hosting
 
