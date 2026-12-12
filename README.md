@@ -32,6 +32,8 @@ If you want the yard's address on the page later, also add `streetAddress` and `
 
 Any static host works. On GitHub Pages: Settings → Pages → deploy from the `main` branch, root folder. A custom domain can be added on the same page.
 
+The site's address, https://underthearchesstorage.co.uk/, is written into `index.html` (canonical link, sharing tags and the JSON-LD block), `robots.txt` and `sitemap.xml`. If the address ever changes, update all three. Once it's live, add the site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+
 ## Files
 
 | Path | What it is |
@@ -43,3 +45,4 @@ Any static host works. On GitHub Pages: Settings → Pages → deploy from the `
 | `images/arch.png` | The arch mark on its own |
 | `favicon.ico`, `images/apple-touch-icon.png` | Browser and home-screen icons |
 | `fonts/archivo-latin.woff2`, `fonts/OFL.txt` | The Archivo font and its licence |
+| `robots.txt`, `sitemap.xml` | Tell search engines what to crawl and where the page is |
