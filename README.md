@@ -41,7 +41,7 @@ The site's address, https://underthearchesstorage.co.uk/, is written into `index
 | `index.html` | The page |
 | `styles.css` | All styling |
 | `images/buxton.jpg`, `images/buxton-1200.jpg` | Hero photo of Buxton, two sizes |
-| `images/logo.png`, `images/logo-light.png` | Logo for light and dark backgrounds |
+| `images/logo.png`, `images/logo-light.png`, `images/logo-light@2x.png` | Logo for light and dark backgrounds (the @2x copy keeps the big header logo sharp on high-resolution screens) |
 | `images/arch.png` | The arch mark on its own |
 | `favicon.ico`, `images/apple-touch-icon.png` | Browser and home-screen icons |
 | `fonts/archivo-latin.woff2`, `fonts/OFL.txt` | The Archivo font and its licence |

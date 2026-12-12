@@ -141,15 +141,15 @@ h3 { font-size: 34px; line-height: 1; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 16px 28px;
   padding: 22px var(--pad-x);
   border-bottom: 1px solid var(--rule-on-photo);
 }
-.nav__brand img { width: 132px; }
 .nav__links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 12px 28px;
   font-size: 15px;
@@ -162,23 +162,28 @@ h3 { font-size: 34px; line-height: 1; }
   font-size: 24px;
 }
 
+/* The logo sits large and centred over the headline, like a sign over the gate */
 .hero__content {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
   gap: 24px;
-  padding: 64px var(--pad-x) 56px;
+  padding: 56px var(--pad-x) 64px;
+  text-align: center;
 }
+.hero__logo { width: clamp(240px, 32vw, 400px); }
 .hero h1 {
-  font-size: clamp(56px, 10vw, 150px);
-  line-height: 0.9;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.92;
   letter-spacing: -0.01em;
   color: var(--accent);
-  max-width: 1000px;
+  max-width: 900px;
 }
 .hero__lede { font-size: 20px; line-height: 1.5; max-width: 520px; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+.hero .actions { justify-content: center; }
 
 /* Sections */
 .section {
