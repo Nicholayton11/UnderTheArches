@@ -2,3 +2,7 @@
 .idea
 .vscode
 *.sw?
+
+# Left over from the old Vue version, if you still have them locally
+node_modules
+dist
