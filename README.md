@@ -30,7 +30,10 @@ If you want the yard's address on the page later, also add `streetAddress` and `
 
 ## Hosting
 
-Any static host works. On GitHub Pages: Settings → Pages → deploy from the `main` branch, root folder. A custom domain can be added on the same page.
+The site is published with GitHub Pages from the root of the `main` branch (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). Every push to `main` updates the live site within a minute or two.
+
+- `CNAME` holds the domain, underthearchesstorage.co.uk. Keep it: without it GitHub Pages drops the custom domain.
+- `.nojekyll` tells GitHub Pages to serve the files exactly as they are, with no Jekyll build.
 
 The site's address, https://underthearchesstorage.co.uk/, is written into `index.html` (canonical link, sharing tags and the JSON-LD block), `robots.txt` and `sitemap.xml`. If the address ever changes, update all three. Once it's live, add the site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
 
@@ -46,3 +49,4 @@ The site's address, https://underthearchesstorage.co.uk/, is written into `index
 | `favicon.ico`, `images/apple-touch-icon.png` | Browser and home-screen icons |
 | `fonts/archivo-latin.woff2`, `fonts/OFL.txt` | The Archivo font and its licence |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to crawl and where the page is |
+| `CNAME`, `.nojekyll` | GitHub Pages settings: the domain, and no Jekyll build |
