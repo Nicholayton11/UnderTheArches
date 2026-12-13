@@ -143,7 +143,7 @@ h3 { font-size: 34px; line-height: 1; }
   align-items: center;
   justify-content: center;
   gap: 16px 28px;
-  padding: 22px var(--pad-x);
+  padding: 12px var(--pad-x);
   border-bottom: 1px solid var(--rule-on-photo);
 }
 .nav__links {
@@ -151,15 +151,14 @@ h3 { font-size: 34px; line-height: 1; }
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 12px 28px;
+  gap: 0 20px;
   font-size: 15px;
 }
-.nav__links a { text-decoration: none; }
-.nav__phone {
-  color: var(--accent) !important;
-  font-stretch: 62%;
-  font-weight: 700;
-  font-size: 24px;
+/* Padding makes each link a 44px-tall tap target without changing how it looks */
+.nav__links a {
+  display: inline-block;
+  padding: 10px 4px;
+  text-decoration: none;
 }
 
 /* The logo sits large and centred over the headline, like a sign over the gate */
@@ -349,6 +348,10 @@ h3 { font-size: 34px; line-height: 1; }
   overflow-wrap: anywhere;
 }
 .contact__value--accent { color: var(--accent); }
+/* Keep the email address on one line on the narrowest phones (320px) */
+@media (max-width: 359px) {
+  .contact__value { font-size: 26px; }
+}
 
 /* Footer */
 .footer {

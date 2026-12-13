@@ -42,6 +42,7 @@ The site's address, https://underthearchesstorage.co.uk/, is written into `index
 | Path | What it is |
 | --- | --- |
 | `index.html` | The page |
+| `404.html` | Shown for any address that doesn't exist (GitHub Pages uses it automatically) |
 | `styles.css` | All styling |
 | `images/buxton.jpg`, `images/buxton-1200.jpg` | Hero photo of Buxton, two sizes |
 | `images/logo.png`, `images/logo-light.png`, `images/logo-light@2x.png` | Logo for light and dark backgrounds (the @2x copy keeps the big header logo sharp on high-resolution screens) |
