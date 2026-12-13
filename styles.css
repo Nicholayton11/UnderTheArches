@@ -1,0 +1,368 @@
+/* Under the Arches Storage
+   One stylesheet, no build step. Colours, type and spacing are the tokens
+   below; change --accent to re-colour the page (steel blue #8fb0cf and sage
+   green #a5b98f were the other options on the design canvas). */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ground: #121314;
+  --panel: #161819;
+  --ink: #edeae4;
+  --ink-muted: #a19e98;
+  --ink-faint: #8c8a85;
+  --rule: #2a2c2f;
+  --rule-on-photo: rgba(237, 234, 228, 0.2);
+  --accent: #c9a55c;
+  --accent-ink: #121314;
+
+  --font: Archivo, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --frame-margin: clamp(12px, 6vw, 96px);
+  --pad-x: clamp(20px, 4vw, 48px);
+  --section-space: clamp(64px, 8vw, 96px);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+a:hover { color: #fff; }
+p { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+h1, h2, h3 {
+  margin: 0;
+  font-stretch: 62%;
+  font-weight: 700;
+  line-height: 0.95;
+}
+h2 { font-size: clamp(48px, 6vw, 80px); }
+h3 { font-size: 34px; line-height: 1; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 16px;
+  top: 16px;
+  z-index: 10;
+  background: var(--ink);
+  color: var(--ground);
+  padding: 8px 12px;
+}
+
+/* The thin vertical rules that frame the page */
+.frame {
+  margin: 0 var(--frame-margin);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+}
+
+.label {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Buttons: square, quiet */
+.button {
+  display: inline-block;
+  padding: 15px 24px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.button:hover { color: var(--accent-ink); filter: brightness(1.08); }
+.button--outline {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid rgba(237, 234, 228, 0.6);
+  padding: 14px 23px;
+}
+.button--outline:hover { color: #fff; border-color: #fff; filter: none; }
+
+/* Hero */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.5) saturate(0.8);
+}
+.hero__frame {
+  position: relative;
+  min-height: min(680px, 100svh);
+  display: flex;
+  flex-direction: column;
+  border-color: var(--rule-on-photo);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  padding: 12px var(--pad-x);
+  border-bottom: 1px solid var(--rule-on-photo);
+}
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 20px;
+  font-size: 15px;
+}
+/* Padding makes each link a 44px-tall tap target without changing how it looks */
+.nav__links a {
+  display: inline-block;
+  padding: 10px 4px;
+  text-decoration: none;
+}
+
+/* The logo sits large and centred over the headline, like a sign over the gate */
+.hero__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 56px var(--pad-x) 64px;
+  text-align: center;
+}
+.hero__logo { width: clamp(240px, 32vw, 400px); }
+.hero h1 {
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  max-width: 900px;
+}
+.hero__lede { font-size: 20px; line-height: 1.5; max-width: 520px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
+.hero .actions { justify-content: center; }
+
+/* Sections */
+.section {
+  border-top: 1px solid var(--rule);
+  padding: var(--section-space) var(--pad-x);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.section:first-child { border-top: 0; }
+.section--flush { padding: 0; gap: 0; }
+.section__title { padding: var(--section-space) var(--pad-x) 40px; }
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px 40px;
+}
+.section__head p { color: var(--ink-muted); max-width: 360px; font-size: 15px; }
+
+/* Why store with us */
+/* 1px gaps over a rule-coloured grid draw the lines between cells */
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border-top: 1px solid var(--rule);
+}
+@media (min-width: 760px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+}
+/* Three cards: one column, then three across (never 2 + 1, which would
+   leave a grey gap where the fourth cell would be) */
+.features--three { grid-template-columns: 1fr; }
+@media (min-width: 900px) {
+  .features--three { grid-template-columns: repeat(3, 1fr); }
+}
+.features li {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 36px var(--pad-x) 44px;
+  background: var(--ground);
+}
+.features p { color: var(--ink-muted); }
+.features svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sizes */
+.sizes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 24px;
+}
+.size { border: 1px solid var(--rule); }
+.size__figure {
+  padding: 20px 20px 8px;
+  background: var(--panel);
+  container-type: inline-size;
+}
+/* The drawing is an SVG; the labels sit over it at fixed points,
+   sized to the card with cqw units so they scale with the drawing. */
+.size__diagram {
+  position: relative;
+  aspect-ratio: 460 / 296;
+  color: var(--accent);
+}
+.size__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.size__name {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 64px;
+  font-size: 15cqw;
+  line-height: 0.8;
+  color: var(--accent);
+}
+.dim {
+  position: absolute;
+  font-size: 12px;
+  font-size: clamp(10px, 2.9cqw, 13px);
+  line-height: 1.25;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.dim span { display: block; }
+.dim__axis {
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.dim__imperial { color: var(--ink-muted); }
+.dim--h { transform: translateY(-50%); text-align: right; }
+.dim--l { transform: translateX(-50%); text-align: center; }
+
+.specs { margin: 0; padding: 6px 28px 18px; }
+.specs div {
+  display: flex;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.specs div:last-child { border-bottom: 0; }
+.specs dt { color: var(--ink-muted); flex: 0 0 96px; }
+.specs dd { margin: 0; }
+
+/* On phones, give the drawing more room and stack each label over its text */
+@media (max-width: 480px) {
+  .size__figure { padding: 16px 12px 4px; }
+  .specs { padding: 4px 20px 12px; }
+  .specs div { flex-direction: column; gap: 2px; }
+  .specs dt { flex: none; font-size: 14px; }
+}
+
+/* Common questions */
+.faq { border-top: 1px solid var(--rule); }
+.faq__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 48px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.faq__item h3 { flex: 1 1 300px; font-size: 28px; line-height: 1.1; }
+.faq__item p { flex: 2 1 400px; color: var(--ink-muted); }
+
+/* Get in touch */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px 48px;
+  border-top: 1px solid var(--rule);
+  padding-top: 28px;
+}
+.contact div { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.contact__label {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.contact__value {
+  font-stretch: 62%;
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact__value--accent { color: var(--accent); }
+/* Keep the email address on one line on the narrowest phones (320px) */
+@media (max-width: 359px) {
+  .contact__value { font-size: 26px; }
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--rule);
+  padding: 32px var(--pad-x);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--ink-faint);
+}
+.footer img { width: 112px; }

@@ -1,79 +1,53 @@
-# Vuetify (Default)
+# Under the Arches Storage
 
-This is the official scaffolding tool for Vuetify, designed to give you a head start in building your new Vuetify application. It sets up a base template with all the necessary configurations and standard directory structure, enabling you to begin development without the hassle of setting up the project from scratch.
+Website for Under the Arches Storage, container storage in Buxton, Derbyshire.
 
-## ❗️ Important Links
+It is one static page: `index.html` and `styles.css`, plus the images in `images/`. There is no build step and nothing to install.
 
-- 📄 [Docs](https://vuetifyjs.com/)
-- 🚨 [Issues](https://issues.vuetifyjs.com/)
-- 🏬 [Store](https://store.vuetifyjs.com/)
-- 🎮 [Playground](https://play.vuetifyjs.com/)
-- 💬 [Discord](https://community.vuetifyjs.com)
+## Run it locally
 
-## 💿 Install
-
-Set up your project using your preferred package manager. Use the corresponding command to install the dependencies:
-
-| Package Manager                                                | Command        |
-|---------------------------------------------------------------|----------------|
-| [yarn](https://yarnpkg.com/getting-started)                   | `yarn install` |
-| [npm](https://docs.npmjs.com/cli/v7/commands/npm-install)     | `npm install`  |
-| [pnpm](https://pnpm.io/installation)                          | `pnpm install` |
-| [bun](https://bun.sh/#getting-started)                        | `bun install`  |
-
-After completing the installation, your environment is ready for Vuetify development.
-
-## ✨ Features
-
-- 🖼️ **Optimized Front-End Stack**: Leverage the latest Vue 3 and Vuetify 3 for a modern, reactive UI development experience. [Vue 3](https://v3.vuejs.org/) | [Vuetify 3](https://vuetifyjs.com/en/)
-- 🗃️ **State Management**: Integrated with [Pinia](https://pinia.vuejs.org/), the intuitive, modular state management solution for Vue.
-- 🚦 **Routing and Layouts**: Utilizes Vue Router for SPA navigation and vite-plugin-vue-layouts for organizing Vue file layouts. [Vue Router](https://router.vuejs.org/) | [vite-plugin-vue-layouts](https://github.com/JohnCampionJr/vite-plugin-vue-layouts)
-- ⚡ **Next-Gen Tooling**: Powered by Vite, experience fast cold starts and instant HMR (Hot Module Replacement). [Vite](https://vitejs.dev/)
-- 🧩 **Automated Component Importing**: Streamline your workflow with unplugin-vue-components, automatically importing components as you use them. [unplugin-vue-components](https://github.com/antfu/unplugin-vue-components)
-
-These features are curated to provide a seamless development experience from setup to deployment, ensuring that your Vuetify application is both powerful and maintainable.
-
-## 💡 Usage
-
-This section covers how to start the development server and build your project for production.
-
-### Starting the Development Server
-
-To start the development server with hot-reload, run the following command. The server will be accessible at [http://localhost:3000](http://localhost:3000):
+Open `index.html` in a browser, or serve the folder so links behave as they will online:
 
 ```bash
-yarn dev
+python3 -m http.server 8000
 ```
 
-(Repeat for npm, pnpm, and bun with respective commands.)
+Then visit http://localhost:8000.
 
-> Add NODE_OPTIONS='--no-warnings' to suppress the JSON import warnings that happen as part of the Vuetify import mapping. If you are on Node [v21.3.0](https://nodejs.org/en/blog/release/v21.3.0) or higher, you can change this to NODE_OPTIONS='--disable-warning=5401'. If you don't mind the warning, you can remove this from your package.json dev script.
+## Change the look
 
-### Building for Production
+Colours and spacing are CSS variables at the top of `styles.css`. To re-colour the page, change `--accent` (it's brass, `#c9a55c`; steel blue `#8fb0cf` and sage green `#a5b98f` were the other options).
 
-To build your project for production, use:
+The font is Archivo, stored in `fonts/` so the page doesn't load anything from Google. It's free to use under the SIL Open Font License (`fonts/OFL.txt`).
 
-```bash
-yarn build
-```
+## Editing the content
 
-(Repeat for npm, pnpm, and bun with respective commands.)
+All the wording is in `index.html`. Prices aren't shown on purpose: they're on request.
 
-Once the build process is completed, your application will be ready for deployment in a production environment.
+The container drawings in the Sizes section are inline SVGs drawn to scale, with the measurements as text placed over them. To change a measurement, edit the text in the matching `<p class="dim ...">`; the drawing itself only needs redrawing if a container's proportions change.
 
-## 💪 Support Vuetify Development
+If you want the yard's address on the page later, also add `streetAddress` and `postalCode` to the JSON-LD block at the top of `index.html`, which is what Google reads for local listings. Opening hours are already in it (`openingHours`); keep them in step with the Access card.
 
-This project is built with [Vuetify](https://vuetifyjs.com/en/), a UI Library with a comprehensive collection of Vue components. Vuetify is an MIT licensed Open Source project that has been made possible due to the generous contributions by our [sponsors and backers](https://vuetifyjs.com/introduction/sponsors-and-backers/). If you are interested in supporting this project, please consider:
+## Hosting
 
-- [Requesting Enterprise Support](https://support.vuetifyjs.com/)
-- [Sponsoring John on Github](https://github.com/users/johnleider/sponsorship)
-- [Sponsoring Kael on Github](https://github.com/users/kaelwd/sponsorship)
-- [Supporting the team on Open Collective](https://opencollective.com/vuetify)
-- [Becoming a sponsor on Patreon](https://www.patreon.com/vuetify)
-- [Becoming a subscriber on Tidelift](https://tidelift.com/subscription/npm/vuetify)
-- [Making a one-time donation with Paypal](https://paypal.me/vuetify)
+The site is published with GitHub Pages from the root of the `main` branch (Settings → Pages → Deploy from a branch → `main`, `/ (root)`). Every push to `main` updates the live site within a minute or two.
 
-## 📑 License
-[MIT](http://opensource.org/licenses/MIT)
+- `CNAME` holds the domain, underthearchesstorage.co.uk. Keep it: without it GitHub Pages drops the custom domain.
+- `.nojekyll` tells GitHub Pages to serve the files exactly as they are, with no Jekyll build.
 
-Copyright (c) 2016-present Vuetify, LLC
+The site's address, https://underthearchesstorage.co.uk/, is written into `index.html` (canonical link, sharing tags and the JSON-LD block), `robots.txt` and `sitemap.xml`. If the address ever changes, update all three. Once it's live, add the site to Google Search Console and Bing Webmaster Tools and submit `sitemap.xml`.
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The page |
+| `404.html` | Shown for any address that doesn't exist (GitHub Pages uses it automatically) |
+| `styles.css` | All styling |
+| `images/buxton.jpg`, `images/buxton-1200.jpg` | Hero photo of Buxton, two sizes |
+| `images/logo.png`, `images/logo-light.png`, `images/logo-light@2x.png` | Logo for light and dark backgrounds (the @2x copy keeps the big header logo sharp on high-resolution screens) |
+| `images/arch.png` | The arch mark on its own |
+| `favicon.ico`, `images/apple-touch-icon.png` | Browser and home-screen icons |
+| `fonts/archivo-latin.woff2`, `fonts/OFL.txt` | The Archivo font and its licence |
+| `robots.txt`, `sitemap.xml` | Tell search engines what to crawl and where the page is |
+| `CNAME`, `.nojekyll` | GitHub Pages settings: the domain, and no Jekyll build |
